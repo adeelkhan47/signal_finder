@@ -3,5 +3,5 @@
    "*"
  ],
  "ENV": "dev",
-
+ "database_uri": "postgresql://postgres:postgres@localhost:5432/signal_finder"
 }
