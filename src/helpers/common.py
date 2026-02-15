@@ -1,32 +1,24 @@
-import os
-import secrets
-import string
+import math
 
+def calculate_distance_km(lat1, lon1, lat2, lon2):
+    # Earth radius in kilometers
+    R = 6371.0088
 
-def get_filename_only(file_path: str) -> str:
-    return os.path.basename(file_path)
+    # Convert degrees to radians
+    lat1 = math.radians(lat1)
+    lon1 = math.radians(lon1)
+    lat2 = math.radians(lat2)
+    lon2 = math.radians(lon2)
 
+    # Differences
+    dlat = lat2 - lat1
+    dlon = lon2 - lon1
 
-def generate_password(length=10):
-    # Allowed special characters — adjust to your requirements
-    allowed_specials = "!&*"
+    # Haversine formula
+    a = math.sin(dlat / 2) ** 2 + \
+        math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
 
-    if length < 4:
-        raise ValueError("Password length must be at least 4")
+    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
 
-    # Ensure at least one of each type
-    password = [
-        secrets.choice(string.ascii_lowercase),
-        secrets.choice(string.ascii_uppercase),
-        secrets.choice(string.digits),
-        secrets.choice(allowed_specials)
-    ]
-
-    # Fill the rest with allowed characters
-    all_chars = string.ascii_letters + string.digits + allowed_specials
-    password += [secrets.choice(all_chars) for _ in range(length - 4)]
-
-    # Shuffle for randomness
-    secrets.SystemRandom().shuffle(password)
-
-    return ''.join(password)
+    distance = R * c
+    return distance

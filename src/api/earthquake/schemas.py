@@ -1,14 +1,8 @@
-from typing import List, Optional
+from typing import List, Optional, Dict
 
 from pydantic import BaseModel, model_validator
 from typing import Optional, Literal
 
-
-class EarthQuake(BaseModel):
-    name: str
-
-    class Config:
-        orm_mode = True
 
 class CreateEarthQuake(BaseModel):
     starttime: str
@@ -37,12 +31,6 @@ class CreateEarthQuake(BaseModel):
     class Config:
         from_attributes = True
 
-class GetEarthQuake(EarthQuake):
-    id: int
-    status: bool
-
-    class Config:
-        orm_mode = True
 
 
 class EarthQuake(BaseModel):
@@ -76,6 +64,7 @@ class EarthQuake(BaseModel):
     longitude: Optional[str] = None
     latitude: Optional[str] = None
     depth: Optional[str] = None
+    channel_distance: Optional[Dict[str, str]] = None
 
 
 class GetAllEarthQuake(BaseModel):

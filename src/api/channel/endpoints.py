@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException, Depends, Request, status
 
-from api.channel.schemas import GetChannel, GetAllChannels, CreateChannel
+from api.channel.schemas import GetChannel, GetAllChannels, CreateChannel,EditChannel
 from model.channel import Channel
 
 router = APIRouter()
@@ -22,7 +22,8 @@ def get_channel(
 def get_channels(
         request: Request,
 ):
-    channels, count = Channel.filter_and_order({})
+    channels, count = Channel.filter_and_order({"start": 1,
+         "limit": 20})
     return {"channels": channels, "count": count}
 
 
@@ -65,3 +66,29 @@ def delete_channel(
 
     channel.delete()
     return {"status": "OK", "error": None}
+
+
+@router.post("/edit", status_code=status.HTTP_201_CREATED,
+             response_model=GetChannel)
+def edit_channel(
+        payload: EditChannel,
+        request: Request,
+
+):
+    channel = Channel.get_by_id(payload.id)
+    if not channel:
+        raise HTTPException(status_code=404, detail="Channel not found.")
+    update_data = {}
+    if payload.name is not None:
+        update_data["name"] = payload.name
+    if payload.nick_name is not None:
+        update_data["nick_name"] = payload.nick_name
+    if payload.latitude is not None:
+        update_data["latitude"] = payload.latitude
+    if payload.longitude is not None:
+        update_data["longitude"] = payload.longitude
+    if payload.status is not None:
+        update_data["status"] = payload.status
+    if update_data:
+        channel.update(payload.id, update_data)
+    return channel
