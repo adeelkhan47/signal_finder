@@ -33,7 +33,7 @@ if settings.cors_origins:
         allow_headers=["*"],
     )
 
-secret_key = "some-secret-key"  # Replace this with your actual secret key
+secret_key = "1234"
 signer = URLSafeTimedSerializer(secret_key)
 
 app.add_middleware(
